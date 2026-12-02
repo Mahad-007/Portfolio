@@ -4,7 +4,7 @@ import { useRef, useState, useCallback, useEffect } from "react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { ExternalLink, Bot, Brain, Users, Database, GraduationCap, Globe, Cpu, ChevronLeft, ChevronRight, TrendingUp } from "lucide-react";
+import { ExternalLink, Bot, Brain, Users, Database, GraduationCap, Globe, Cpu, ChevronLeft, ChevronRight, TrendingUp, Clapperboard } from "lucide-react";
 import {
   SiPython,
   SiTensorflow,
@@ -185,6 +185,18 @@ export const ProjectsSection = () => {
 
   // ── All projects (unified, no categories) ──
   const projects: Project[] = [
+    {
+      title: "Launch Videos",
+      description: "My own AI video generation product. A founder sends a website URL and a song and gets a 1920×1080, 60 fps launch film that rebuilds their real interface in motion. Each film is rendered by a headless Claude Code agent on Google Cloud Run Jobs; launched on Product Hunt.",
+      tech: ["TypeScript", "React", "Hono", "Claude Code", "Cloud Run", "Stripe"],
+      category: "AI Video / Founder",
+      icon: Clapperboard,
+      color: "text-amber-600",
+      features: ["Website URL to Launch Film", "Headless AI Agent Rendering", "Stripe Plans & Checkout", "Median Render 34 min"],
+      images: ["/projects/launchvideos-1.png", "/projects/launchvideos-2.png", "/projects/launchvideos-3.png", "/projects/launchvideos-4.png"],
+      link: "https://launchvideos.app/",
+      gradient: "",
+    },
     {
       title: "Distriq AI",
       description: "Global relocation intelligence platform that helps expats and families know their neighborhood before they sign. AI-powered neighborhood comparison, interactive maps, market analytics, school ratings, and safety indices.",

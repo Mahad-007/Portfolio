@@ -16,7 +16,7 @@ const AnimatedCounter = ({ target, suffix = "" }: { target: number; suffix: stri
 
   useEffect(() => {
     const unsubscribe = spring.on("change", (v) => {
-      if (ref.current) ref.current.textContent = `${Math.round(v)}${suffix}`;
+      if (ref.current) ref.current.textContent = `${Math.round(v).toLocaleString("en-US")}${suffix}`;
     });
     return unsubscribe;
   }, [spring, suffix]);
@@ -41,22 +41,21 @@ export const AboutSection = () => {
   const floatX = useTransform(scrollYProgress, [0, 1], [-20, 20]);
 
   const expertise = [
-    { name: "Machine Learning", icon: Brain, color: "text-primary" },
-    { name: "Deep Learning", icon: Cpu, color: "text-accent" },
-    { name: "AI Agents", icon: Bot, color: "text-primary" },
-    { name: "MCP Servers", icon: Database, color: "text-accent" },
-    { name: "CrewAI", icon: TrendingUp, color: "text-primary" },
-    { name: "Conversational AI", icon: MessageSquare, color: "text-accent" },
-    { name: "Data Science", icon: Database, color: "text-primary" },
-    { name: "Python Development", icon: Code, color: "text-accent" },
-    { name: "AI Model Deployment", icon: Zap, color: "text-primary" },
+    { name: "AI Video Generation", icon: Zap, color: "text-primary" },
+    { name: "Coding Agents (Claude Code)", icon: Bot, color: "text-accent" },
+    { name: "Multi-Agent Systems & MCP", icon: Brain, color: "text-primary" },
+    { name: "RAG & Semantic Search", icon: Database, color: "text-accent" },
+    { name: "Conversational AI", icon: MessageSquare, color: "text-primary" },
+    { name: "Full Stack TypeScript & React", icon: Code, color: "text-accent" },
+    { name: "Python & FastAPI", icon: Cpu, color: "text-primary" },
+    { name: "Google Cloud & AWS", icon: TrendingUp, color: "text-accent" },
   ];
 
   const stats = [
-    { label: "AI Projects", value: 25, suffix: "+", icon: Brain },
-    { label: "ML Models", value: 50, suffix: "+", icon: Cpu },
-    { label: "Technologies", value: 25, suffix: "+", icon: Zap },
-    { label: "AI Agents", value: 10, suffix: "+", icon: Bot },
+    { label: "Daily Active Users", value: 1000, suffix: "+", icon: Bot },
+    { label: "Datasets Processed", value: 100, suffix: "K+", icon: Database },
+    { label: "Launch Films Rendered", value: 79, suffix: "", icon: Zap },
+    { label: "Daily RAG Queries", value: 500, suffix: "+", icon: Brain },
   ];
 
   return (
@@ -114,20 +113,19 @@ export const AboutSection = () => {
             >
               <div className="space-y-4">
                 <p className="text-lg text-muted-foreground leading-relaxed">
-                  I'm a dedicated <span className="text-primary font-semibold">AI & Machine Learning Engineer</span> with a passion for
-                  creating intelligent systems that solve real-world problems. My expertise spans across the entire ML pipeline,
-                  from data preprocessing and model development to deployment and monitoring.
+                  I'm a <span className="text-primary font-semibold">Full Stack AI Engineer</span> in Lahore with 2+ years
+                  shipping production LLM apps, RAG pipelines and multi-agent systems, including products serving
+                  <span className="text-accent font-semibold"> 1,000+ daily active users</span>.
                 </p>
                 <p className="text-lg text-muted-foreground leading-relaxed">
-                  With a strong foundation in <span className="text-accent font-semibold">Python</span> and deep learning frameworks like
-                  <span className="text-primary font-semibold"> TensorFlow</span> and <span className="text-accent font-semibold">PyTorch</span>,
-                  I specialize in building scalable AI solutions that drive business value and innovation.
+                  I founded and built <a href="https://launchvideos.app" target="_blank" rel="noopener noreferrer" className="text-primary font-semibold hover:underline">Launch Videos</a>,
+                  an <span className="text-accent font-semibold">AI video generation</span> product that turns a website URL and a song
+                  into a 60 fps launch film, each one rendered by a headless Claude Code agent on Google Cloud Run.
                 </p>
                 <p className="text-lg text-muted-foreground leading-relaxed">
-                  My journey includes developing <span className="text-primary font-semibold">trading algorithms</span>,
-                  <span className="text-accent font-semibold"> NLP applications</span>,
-                  <span className="text-primary font-semibold"> computer vision systems</span>, and
-                  <span className="text-accent font-semibold"> generative AI models</span> that push the boundaries of what's possible.
+                  At Spiral Labs I build <span className="text-primary font-semibold">agentic dev pipelines</span> where an AI agent
+                  takes a feature from a Notion task to tested code on dev. I work across
+                  <span className="text-accent font-semibold"> TypeScript, React, Node.js and Python</span>, from the UI to the cloud.
                 </p>
               </div>
             </motion.div>

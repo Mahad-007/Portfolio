@@ -18,6 +18,10 @@ import {
   SiOpenai,
   SiLangchain,
   SiSupabase,
+  SiClaude,
+  SiGooglecloud,
+  SiStripe,
+  SiSvelte,
   SiTailwindcss,
 } from 'react-icons/si';
 
@@ -84,6 +88,7 @@ export const SkillsSection = () => {
   ];
 
   const technologies = [
+    { name: 'Claude / Claude Code', icon: SiClaude, categories: ['generative-ai', 'ai-ml'] },
     { name: 'Python', icon: SiPython, categories: ['generative-ai', 'ai-ml', 'backend'] },
     { name: 'TypeScript', icon: SiTypescript, categories: ['frontend', 'backend', 'mobile'] },
     { name: 'React', icon: SiReact, categories: ['frontend', 'mobile'] },
@@ -100,6 +105,9 @@ export const SkillsSection = () => {
     { name: 'LangChain', icon: SiLangchain, categories: ['generative-ai', 'ai-ml'] },
     { name: 'Supabase', icon: SiSupabase, categories: ['backend', 'frontend'] },
     { name: 'Tailwind CSS', icon: SiTailwindcss, categories: ['frontend'] },
+    { name: 'SvelteKit', icon: SiSvelte, categories: ['frontend'] },
+    { name: 'Google Cloud', icon: SiGooglecloud, categories: ['backend'] },
+    { name: 'Stripe', icon: SiStripe, categories: ['backend', 'frontend'] },
   ];
 
   const filteredTechnologies = selectedCategory === 'all'

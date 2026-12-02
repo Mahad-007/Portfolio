@@ -149,7 +149,7 @@ export const HeroSectionNew = () => {
           className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 border border-primary/20 mb-8"
         >
           <span className="text-sm font-medium text-foreground">
-            AI Engineer & Full Stack Developer
+            Full Stack AI Engineer · Founder, Launch Videos
           </span>
         </motion.div>
 
@@ -195,8 +195,8 @@ export const HeroSectionNew = () => {
           transition={{ duration: 0.8, delay: 0.8 }}
           className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto mb-12"
         >
-          Transforming ideas into powerful AI-driven applications.
-          Specializing in machine learning, full-stack development, and intelligent automation.
+          I ship consumer AI products end to end, from first commit to paying customers:
+          AI video generation, coding agents, RAG and full-stack web apps.
         </motion.p>
 
         {/* CTA Buttons */}
