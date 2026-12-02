@@ -98,7 +98,7 @@ export const AboutSection = () => {
               About <span className="text-shimmer">Me</span>
             </h2>
             <p className="text-lg md:text-xl text-muted-foreground max-w-3xl mx-auto">
-              Passionate AI/ML engineer crafting intelligent solutions for the future
+              Full Stack AI Engineer and founder, based in Lahore
             </p>
           </motion.div>
 

@@ -45,14 +45,14 @@ export const CertificatesSection = () => {
 
   const certificates = [
     {
-      title: "Microsoft Certified Azure AI Engineer Associate",
+      title: "Microsoft Certified: Azure AI Engineer Associate",
       issuer: "Microsoft",
-      date: "2024",
-      description: "Professional certification demonstrating expertise in designing and implementing AI solutions on Microsoft Azure platform, including machine learning models, cognitive services, and AI applications.",
+      date: "Earned 2024 · expired",
+      description: "Earned for designing and implementing AI solutions on Microsoft Azure: Azure AI services, cognitive services and machine learning models. The certification has since expired.",
       skills: ["Azure AI Services", "Machine Learning", "Cognitive Services", "AI Solutions"],
       icon: FileText,
       color: "text-blue-500",
-      category: "Professional Certification"
+      category: "Certification (former)"
     },
     {
       title: "NAVTTC Certified ML Engineer",
@@ -65,10 +65,10 @@ export const CertificatesSection = () => {
       category: "Technical Certification"
     },
     {
-      title: "High Achiever Award",
+      title: "Highest CGPA in Class",
       issuer: "Lahore Garrison University",
       date: "2024",
-      description: "Recognized for extraordinary study efforts and exceptional academic performance, demonstrating dedication to excellence in computer science and artificial intelligence studies.",
+      description: "Graduated BS Software Engineering with the highest CGPA in my class (3.56 / 4.00) and received the university's High Achiever Award.",
       skills: ["Academic Excellence", "Leadership", "Innovation", "Research"],
       icon: Trophy,
       color: "text-yellow-500",
@@ -144,7 +144,7 @@ export const CertificatesSection = () => {
             Certifications & <span className="text-shimmer">Achievements</span>
           </h2>
           <p className="text-lg md:text-xl text-muted-foreground max-w-3xl mx-auto">
-            Professional certifications and academic achievements demonstrating expertise and commitment to excellence
+            Certifications and academic results
           </p>
         </motion.div>
 

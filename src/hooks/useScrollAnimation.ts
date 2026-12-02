@@ -2,9 +2,12 @@ import { useEffect, useState, RefObject } from 'react';
 import { useInView } from 'react-intersection-observer';
 import { useScroll, useTransform, MotionValue } from 'framer-motion';
 
-export const useScrollAnimation = (threshold = 0.1) => {
+// Reveal once the element's top edge is 10% into the viewport. A ratio threshold
+// (e.g. 0.2) never fires for sections taller than ~5 screens, which left them invisible.
+export const useScrollAnimation = (_threshold = 0.1) => {
   const { ref, inView } = useInView({
-    threshold,
+    threshold: 0,
+    rootMargin: "0px 0px -10% 0px",
     triggerOnce: true,
   });
 

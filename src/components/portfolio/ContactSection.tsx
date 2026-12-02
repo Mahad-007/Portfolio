@@ -1,7 +1,7 @@
 import { motion, useScroll, useTransform, useMotionValue, useSpring } from 'framer-motion';
 import { useInView } from 'react-intersection-observer';
 import { useRef } from 'react';
-import { Github, Linkedin, Mail, ArrowUpRight, Sparkles } from 'lucide-react';
+import { Github, Linkedin, Mail, ArrowUpRight, Sparkles, Download } from 'lucide-react';
 
 /** Magnetic hover — element subtly follows the cursor when hovered. */
 const MagneticWrap = ({ children, className = "", intensity = 0.3 }: { children: React.ReactNode; className?: string; intensity?: number }) => {
@@ -91,7 +91,7 @@ export const ContactSection = () => {
       Icon: Linkedin,
       label: 'LinkedIn',
       value: 'Mahad Khalid Ghafoor',
-      href: 'https://www.linkedin.com/in/mahad-khalid-ghafoor-001574240/',
+      href: 'https://www.linkedin.com/in/mahadkhalidghafoor/',
       color: 'group-hover:bg-blue-500/15 group-hover:border-blue-500/40',
       iconColor: 'text-blue-600',
       external: true,
@@ -151,24 +151,24 @@ export const ContactSection = () => {
                 </h2>
 
                 <p className="text-lg text-muted-foreground leading-relaxed max-w-md">
-                  Whether you have a project in mind, need an AI solution, or just want to connect — I'm always excited to hear about new ideas and collaborations.
+                  Hiring for an AI or full-stack role, or building an AI product? Send me a note and I'll reply within a day.
                 </p>
 
-                <div className="flex items-center gap-6 pt-2">
+                <div className="flex flex-wrap items-center gap-x-6 gap-y-4 pt-2">
                   <div className="flex flex-col">
-                    <span className="text-2xl font-bold text-foreground">25+</span>
-                    <span className="text-sm text-muted-foreground">Projects Delivered</span>
+                    <span className="text-2xl font-bold text-foreground">Lahore</span>
+                    <span className="text-sm text-muted-foreground">On-site or remote</span>
                   </div>
-                  <div className="w-px h-10 bg-border"></div>
+                  <div className="w-px h-10 bg-border hidden sm:block"></div>
                   <div className="flex flex-col">
                     <span className="text-2xl font-bold text-foreground">&lt; 24h</span>
-                    <span className="text-sm text-muted-foreground">Response Time</span>
+                    <span className="text-sm text-muted-foreground">Response time</span>
                   </div>
-                  <div className="w-px h-10 bg-border"></div>
-                  <div className="flex flex-col">
-                    <span className="text-2xl font-bold text-foreground">Global</span>
-                    <span className="text-sm text-muted-foreground">Availability</span>
-                  </div>
+                  <div className="w-px h-10 bg-border hidden sm:block"></div>
+                  <a href="/Mahad-Khalid-Ghafoor-Resume.pdf" download className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-primary text-primary-foreground text-sm font-semibold hover:bg-primary/90 transition-colors">
+                    <Download className="w-4 h-4" aria-hidden="true" />
+                    Download resume
+                  </a>
                 </div>
               </motion.div>
 
@@ -187,16 +187,16 @@ export const ContactSection = () => {
                       if (!win) window.location.href = 'mailto:mahadghafoor.07@gmail.com?subject=Hello from Portfolio&body=Hi Mahad, I came across your portfolio and would like to connect!';
                     } : undefined}
                   >
-                    <div className="flex items-center gap-4">
+                    <div className="flex items-center gap-4 min-w-0">
                       <div className="p-3 rounded-xl bg-secondary/50 group-hover:scale-110 transition-transform duration-300">
-                        <Icon className={`w-5 h-5 ${iconColor}`} />
+                        <Icon className={`w-5 h-5 ${iconColor}`} aria-hidden="true" />
                       </div>
-                      <div>
+                      <div className="min-w-0">
                         <p className="font-semibold text-foreground text-base">{label}</p>
-                        <p className="text-sm text-muted-foreground group-hover:text-foreground transition-colors">{value}</p>
+                        <p className="text-sm text-muted-foreground group-hover:text-foreground transition-colors break-all">{value}</p>
                       </div>
                     </div>
-                    <ArrowUpRight className="w-5 h-5 text-muted-foreground group-hover:text-foreground group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all duration-300" />
+                    <ArrowUpRight aria-hidden="true" className="w-5 h-5 shrink-0 text-muted-foreground group-hover:text-foreground group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all duration-300" />
                   </a>
                   </MagneticWrap>
                 ))}
@@ -206,11 +206,12 @@ export const ContactSection = () => {
                   <span className="text-sm text-muted-foreground mr-2">Follow me</span>
                   {[
                     { Icon: Github, href: 'https://github.com/Mahad-007', bg: 'hover:bg-gray-800 hover:text-white' },
-                    { Icon: Linkedin, href: 'https://www.linkedin.com/in/mahad-khalid-ghafoor-001574240/', bg: 'hover:bg-blue-600 hover:text-white' },
+                    { Icon: Linkedin, href: 'https://www.linkedin.com/in/mahadkhalidghafoor/', bg: 'hover:bg-blue-600 hover:text-white' },
                     { Icon: Mail, href: 'https://mail.google.com/mail/?view=cm&fs=1&to=mahadghafoor.07@gmail.com&su=Hello+from+Portfolio&body=Hi+Mahad,+I+came+across+your+portfolio+and+would+like+to+connect!', bg: 'hover:bg-primary hover:text-white' },
                   ].map(({ Icon, href, bg }, i) => (
                     <a
                       key={i}
+                      aria-label={["GitHub", "LinkedIn", "Email"][i]}
                       href={href}
                       target="_blank"
                       rel="noopener noreferrer"
@@ -221,7 +222,7 @@ export const ContactSection = () => {
                         if (!win) window.location.href = 'mailto:mahadghafoor.07@gmail.com';
                       } : undefined}
                     >
-                      <Icon className="w-4 h-4" />
+                      <Icon className="w-4 h-4" aria-hidden="true" />
                     </a>
                   ))}
                 </div>

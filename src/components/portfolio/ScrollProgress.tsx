@@ -16,8 +16,13 @@ export const ScrollProgress = () => {
       />
 
       {/* Scroll Indicator Circle */}
-      <motion.div
-        className="fixed right-8 bottom-8 z-50"
+      <motion.button
+        type="button"
+        aria-label="Back to top"
+        title="Back to top"
+        onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+        className="fixed right-8 bottom-8 z-50 hidden md:block rounded-full bg-card/80 backdrop-blur-sm"
+        style={{ pointerEvents: scrollProgress > 5 ? "auto" : "none" }}
         initial={{ opacity: 0, scale: 0 }}
         animate={{
           opacity: scrollProgress > 5 ? 1 : 0,
@@ -27,7 +32,7 @@ export const ScrollProgress = () => {
       >
         <div className="relative w-16 h-16">
           {/* Background Circle */}
-          <svg className="w-full h-full transform -rotate-90">
+          <svg className="w-full h-full transform -rotate-90" aria-hidden="true">
             <circle
               cx="32"
               cy="32"
@@ -59,7 +64,7 @@ export const ScrollProgress = () => {
             </span>
           </div>
         </div>
-      </motion.div>
+      </motion.button>
     </>
   );
 };

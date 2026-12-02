@@ -72,7 +72,7 @@ export const Footer = () => {
             transition={{ duration: 0.6, delay: 0.4 }}
             viewport={{ once: true }}
           >
-            © 2026 <span className="text-shimmer">Mahad Khalid Ghafoor</span>
+            © {new Date().getFullYear()} <span className="text-shimmer">Mahad Khalid Ghafoor</span>
           </motion.p>
 
           {/* Bottom Message */}
@@ -83,7 +83,7 @@ export const Footer = () => {
             transition={{ duration: 0.6, delay: 0.8 }}
             viewport={{ once: true }}
           >
-            Building the future of AI, one algorithm at a time
+            Full Stack AI Engineer · Founder of <a href="https://launchvideos.app" target="_blank" rel="noopener noreferrer" className="underline hover:text-primary">Launch Videos</a>
           </motion.p>
         </motion.div>
       </div>

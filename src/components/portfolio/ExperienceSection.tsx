@@ -1,4 +1,5 @@
-import { motion, useScroll, useTransform } from "framer-motion";
+import { motion, useScroll, useTransform, useReducedMotion } from "framer-motion";
+import { useIsMobile } from "@/hooks/use-mobile";
 import { useInView } from "framer-motion";
 import { useRef } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -46,7 +47,11 @@ const StackingExperienceCard = ({
   total: number;
 }) => {
   const containerRef = useRef<HTMLDivElement>(null);
-  const isLastCard = index === total - 1;
+  const reduce = useReducedMotion();
+  const isMobile = useIsMobile();
+  // Stacking only on larger screens and when motion is allowed; otherwise a plain list
+  const flat = !!reduce || isMobile;
+  const isLastCard = flat || index === total - 1;
 
   const { scrollYProgress } = useScroll({
     target: containerRef,
@@ -94,12 +99,12 @@ const StackingExperienceCard = ({
     <div
       ref={containerRef}
       style={{ height: isLastCard ? "auto" : "50vh" }}
-      className="relative"
+      className={flat ? "relative mb-8" : "relative"}
     >
       <motion.div
         style={{
-          position: "sticky",
-          top: `${stickyTop}px`,
+          position: flat ? "relative" : "sticky",
+          top: flat ? undefined : `${stickyTop}px`,
           scale,
           opacity: cardOpacity,
           rotateX,
@@ -146,7 +151,7 @@ const StackingExperienceCard = ({
                 `0 20px 50px -12px rgba(14, 165, 233, ${0.12 * v}), 0 8px 20px -8px rgba(0, 0, 0, ${0.08 * v}), 0 0 0 1px rgba(14, 165, 233, ${0.08 * v})`
             ),
           }}
-          whileHover={{
+          whileHover={flat ? undefined : {
             y: -4,
             transition: { type: "spring", stiffness: 400, damping: 25 },
           }}
@@ -446,16 +451,16 @@ export const ExperienceSection = () => {
             animate={isInView ? { opacity: 1, scale: 1 } : {}}
             transition={{ duration: 0.6, delay: 0.2 }}
           >
-            <Brain className="w-8 h-8 text-primary" />
-            <TrendingUp className="w-8 h-8 text-accent" />
-            <Code className="w-8 h-8 text-primary" />
+            <Brain className="w-8 h-8 text-primary" aria-hidden="true" />
+            <TrendingUp className="w-8 h-8 text-accent" aria-hidden="true" />
+            <Code className="w-8 h-8 text-primary" aria-hidden="true" />
           </motion.div>
 
           <h2 className="text-4xl md:text-5xl font-bold mb-6 text-foreground">
             Professional <span className="text-primary">journey</span>
           </h2>
           <p className="text-lg md:text-xl text-muted-foreground max-w-3xl mx-auto">
-            Building the future of AI through innovative research and practical applications
+            From AI research on Urdu OCR to founding my own AI video product
           </p>
         </motion.div>
 

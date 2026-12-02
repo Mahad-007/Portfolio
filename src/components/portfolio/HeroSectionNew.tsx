@@ -1,10 +1,12 @@
-import { motion, useScroll, useTransform } from 'framer-motion';
-import { ChevronDown, ArrowRight, Github, Linkedin, Mail } from 'lucide-react';
+import { motion, useScroll, useTransform, useReducedMotion } from 'framer-motion';
+import { ChevronDown, ArrowRight, Github, Linkedin, Mail, Download } from 'lucide-react';
+import { RESUME_URL } from './Navbar';
 import { useRef } from 'react';
 import { Button } from '@/components/ui/button';
 
 export const HeroSectionNew = () => {
   const heroRef = useRef(null);
+  const reduce = useReducedMotion();
   const { scrollYProgress } = useScroll({
     target: heroRef,
     offset: ["start start", "end start"]
@@ -28,18 +30,18 @@ export const HeroSectionNew = () => {
   const scrollIndicatorOpacity = useTransform(scrollYProgress, [0, 0.15], [1, 0]);
 
   const scrollToProjects = () => {
-    document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' });
+    document.getElementById('projects')?.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
   };
 
   const scrollToContact = () => {
-    document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
+    document.getElementById('contact')?.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
   };
 
   return (
     <section
       ref={heroRef}
       id="hero"
-      className="relative min-h-screen flex items-center justify-center overflow-hidden bg-gradient-to-b from-background via-background to-background-secondary"
+      className="relative min-h-screen pt-28 pb-16 md:pt-24 flex items-center justify-center overflow-hidden bg-gradient-to-b from-background via-background to-background-secondary"
     >
       {/* Animated Background Elements with Multi-Layer Parallax */}
       <div className="absolute inset-0 overflow-hidden">
@@ -109,7 +111,7 @@ export const HeroSectionNew = () => {
 
       {/* Main Content — Parallax on content container */}
       <motion.div
-        style={{ y, opacity, scale }}
+        style={reduce ? undefined : { y, opacity, scale }}
         className="relative z-10 max-w-6xl mx-auto px-4 text-center"
       >
         {/* Name - Hero Title */}
@@ -119,7 +121,7 @@ export const HeroSectionNew = () => {
           transition={{ duration: 0.8, delay: 0.2, type: "spring", stiffness: 100 }}
           className="mb-4"
         >
-          <h1 className="text-6xl md:text-8xl lg:text-9xl font-bold tracking-tight">
+          <h1 className="text-5xl sm:text-6xl md:text-8xl lg:text-9xl font-bold tracking-tight">
             <motion.span
               className="inline-block bg-gradient-to-r from-primary via-accent to-primary bg-clip-text text-transparent animate-gradient"
               initial={{ opacity: 0, y: 50 }}
@@ -155,7 +157,7 @@ export const HeroSectionNew = () => {
 
         {/* Main Heading with Stagger Animation */}
         <motion.h2
-          className="text-3xl md:text-5xl lg:text-6xl font-bold mb-6 leading-tight"
+          className="text-3xl md:text-5xl lg:text-6xl font-bold mb-6 leading-tight text-balance"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.8, delay: 0.8 }}
@@ -166,7 +168,7 @@ export const HeroSectionNew = () => {
             animate={{ y: 0, opacity: 1 }}
             transition={{ duration: 0.8, delay: 0.9, type: "spring", stiffness: 100 }}
           >
-            Building
+            Shipping
           </motion.span>
           {" "}
           <motion.span
@@ -175,7 +177,7 @@ export const HeroSectionNew = () => {
             animate={{ y: 0, opacity: 1 }}
             transition={{ duration: 0.8, delay: 1.0, type: "spring", stiffness: 100 }}
           >
-            Intelligent
+            AI products,
           </motion.span>
           {" "}
           <motion.span
@@ -184,7 +186,7 @@ export const HeroSectionNew = () => {
             animate={{ y: 0, opacity: 1 }}
             transition={{ duration: 0.8, delay: 1.1, type: "spring", stiffness: 100 }}
           >
-            Solutions
+            end to end
           </motion.span>
         </motion.h2>
 
@@ -234,7 +236,7 @@ export const HeroSectionNew = () => {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.8, delay: 1.2 }}
-          className="flex flex-wrap items-center justify-center gap-4 mt-16"
+          className="grid grid-cols-2 sm:flex sm:flex-wrap items-center justify-center gap-3 sm:gap-4 mt-12 sm:mt-16 max-w-sm sm:max-w-none mx-auto"
         >
           {[
             {
@@ -246,7 +248,7 @@ export const HeroSectionNew = () => {
             {
               icon: Linkedin,
               label: "LinkedIn",
-              href: "https://www.linkedin.com/in/mahad-khalid-ghafoor-001574240/",
+              href: "https://www.linkedin.com/in/mahadkhalidghafoor/",
               color: "hover:bg-blue-500/10 hover:border-blue-500/30"
             },
             {
@@ -255,13 +257,18 @@ export const HeroSectionNew = () => {
               href: "https://mail.google.com/mail/?view=cm&fs=1&to=mahadghafoor.07@gmail.com&su=Hello+from+Portfolio&body=Hi+Mahad,+I+came+across+your+portfolio+and+would+like+to+connect!",
               color: "hover:bg-primary/10 hover:border-primary/30"
             },
+            {
+              icon: Download,
+              label: "Resume",
+              href: RESUME_URL,
+              color: "hover:bg-primary/10 hover:border-primary/30"
+            },
           ].map((item, index) => (
             <motion.a
               key={item.label}
               href={item.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              initial={{ opacity: 0, scale: 0 }}
+              {...(item.icon === Download ? { download: true } : { target: "_blank", rel: "noopener noreferrer" })}
+              initial={reduce ? false : { opacity: 0, scale: 0 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{
                 duration: 0.5,
@@ -271,36 +278,37 @@ export const HeroSectionNew = () => {
                 damping: 20
               }}
               whileHover={{ scale: 1.05, y: -2 }}
-              className={`flex items-center gap-2 px-6 py-3 rounded-full bg-card border border-border shadow-sm transition-all cursor-pointer ${item.color}`}
+              className={`flex items-center justify-center gap-2 px-5 sm:px-6 py-3 rounded-full bg-card border border-border shadow-sm transition-all cursor-pointer ${item.color}`}
               onClick={item.icon === Mail ? (e: React.MouseEvent) => {
                 e.preventDefault();
                 const win = window.open(item.href, '_blank');
                 if (!win) window.location.href = "mailto:mahadghafoor.07@gmail.com?subject=Hello from Portfolio&body=Hi Mahad, I came across your portfolio and would like to connect!";
               } : undefined}
             >
-              <item.icon className="w-4 h-4 text-primary" />
+              <item.icon className="w-4 h-4 text-primary" aria-hidden="true" />
               <span className="text-sm font-medium">{item.label}</span>
             </motion.a>
           ))}
         </motion.div>
       </motion.div>
 
-      {/* Scroll Indicator — Fades out quickly on scroll */}
+      {/* Scroll Indicator — desktop only, fades out quickly on scroll */}
       <motion.div
         style={{ opacity: scrollIndicatorOpacity }}
-        className="absolute bottom-8 left-1/2 -translate-x-1/2"
+        className="absolute bottom-8 left-1/2 -translate-x-1/2 hidden md:block"
       >
-        <motion.div
-          animate={{ y: [0, 10, 0] }}
+        <motion.button
+          type="button"
+          animate={reduce ? undefined : { y: [0, 10, 0] }}
           transition={{ duration: 2, repeat: Infinity }}
-          className="flex flex-col items-center gap-2 cursor-pointer"
+          className="flex flex-col items-center gap-2"
           onClick={() => {
-            document.getElementById('about')?.scrollIntoView({ behavior: 'smooth' });
+            document.getElementById('about')?.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
           }}
         >
           <span className="text-sm text-muted-foreground">Scroll to explore</span>
-          <ChevronDown className="w-6 h-6 text-primary" />
-        </motion.div>
+          <ChevronDown className="w-6 h-6 text-primary" aria-hidden="true" />
+        </motion.button>
       </motion.div>
     </section>
   );

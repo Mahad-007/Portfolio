@@ -1,7 +1,7 @@
 import { motion, useScroll, useTransform, AnimatePresence, LayoutGroup } from 'framer-motion';
 import { useInView } from 'react-intersection-observer';
 import { useState, useRef } from 'react';
-import { Brain, Code2, Cpu, Database, Smartphone, Link2 } from 'lucide-react';
+import { Brain, Code2, Cpu, Database, Cloud, Search } from 'lucide-react';
 import {
   SiPython,
   SiTypescript,
@@ -9,12 +9,9 @@ import {
   SiNextdotjs,
   SiNodedotjs,
   SiFastapi,
-  SiTensorflow,
-  SiPytorch,
   SiPostgresql,
   SiMongodb,
   SiDocker,
-  SiSolidity,
   SiOpenai,
   SiLangchain,
   SiSupabase,
@@ -22,10 +19,12 @@ import {
   SiGooglecloud,
   SiStripe,
   SiSvelte,
+  SiGithubactions,
+  SiN8N,
   SiTailwindcss,
 } from 'react-icons/si';
 
-type CategoryKey = 'all' | 'generative-ai' | 'frontend' | 'ai-ml' | 'backend' | 'mobile' | 'web3';
+type CategoryKey = 'all' | 'generative-ai' | 'frontend' | 'ai-ml' | 'backend' | 'cloud' | 'data';
 
 export const SkillsSection = () => {
   const { ref, inView } = useInView({
@@ -63,7 +62,7 @@ export const SkillsSection = () => {
     },
     {
       id: 'ai-ml' as CategoryKey,
-      title: 'AI / ML',
+      title: 'Agents & Automation',
       icon: Cpu,
       gradient: 'from-orange-500 to-red-600',
     },
@@ -74,41 +73,41 @@ export const SkillsSection = () => {
       gradient: 'from-green-500 to-teal-600',
     },
     {
-      id: 'mobile' as CategoryKey,
-      title: 'Mobile Apps',
-      icon: Smartphone,
+      id: 'cloud' as CategoryKey,
+      title: 'Cloud & DevOps',
+      icon: Cloud,
       gradient: 'from-indigo-500 to-purple-600',
     },
     {
-      id: 'web3' as CategoryKey,
-      title: 'Web3 & Blockchain',
-      icon: Link2,
+      id: 'data' as CategoryKey,
+      title: 'Data & Search',
+      icon: Search,
       gradient: 'from-yellow-500 to-orange-600',
     },
   ];
 
   const technologies = [
     { name: 'Claude / Claude Code', icon: SiClaude, categories: ['generative-ai', 'ai-ml'] },
-    { name: 'Python', icon: SiPython, categories: ['generative-ai', 'ai-ml', 'backend'] },
-    { name: 'TypeScript', icon: SiTypescript, categories: ['frontend', 'backend', 'mobile'] },
-    { name: 'React', icon: SiReact, categories: ['frontend', 'mobile'] },
-    { name: 'Next.js', icon: SiNextdotjs, categories: ['frontend'] },
-    { name: 'Node.js', icon: SiNodedotjs, categories: ['backend', 'frontend'] },
-    { name: 'FastAPI', icon: SiFastapi, categories: ['backend', 'ai-ml'] },
-    { name: 'TensorFlow', icon: SiTensorflow, categories: ['ai-ml', 'generative-ai'] },
-    { name: 'PyTorch', icon: SiPytorch, categories: ['ai-ml', 'generative-ai'] },
-    { name: 'PostgreSQL', icon: SiPostgresql, categories: ['backend'] },
-    { name: 'MongoDB', icon: SiMongodb, categories: ['backend'] },
-    { name: 'Docker', icon: SiDocker, categories: ['backend'] },
-    { name: 'Solidity', icon: SiSolidity, categories: ['web3'] },
-    { name: 'OpenAI', icon: SiOpenai, categories: ['generative-ai', 'ai-ml'] },
+    { name: 'OpenAI', icon: SiOpenai, categories: ['generative-ai'] },
     { name: 'LangChain', icon: SiLangchain, categories: ['generative-ai', 'ai-ml'] },
-    { name: 'Supabase', icon: SiSupabase, categories: ['backend', 'frontend'] },
-    { name: 'Tailwind CSS', icon: SiTailwindcss, categories: ['frontend'] },
+    { name: 'Python', icon: SiPython, categories: ['generative-ai', 'ai-ml', 'backend'] },
+    { name: 'TypeScript', icon: SiTypescript, categories: ['frontend', 'backend'] },
+    { name: 'React', icon: SiReact, categories: ['frontend'] },
+    { name: 'Next.js', icon: SiNextdotjs, categories: ['frontend'] },
     { name: 'SvelteKit', icon: SiSvelte, categories: ['frontend'] },
-    { name: 'Google Cloud', icon: SiGooglecloud, categories: ['backend'] },
-    { name: 'Stripe', icon: SiStripe, categories: ['backend', 'frontend'] },
+    { name: 'Tailwind CSS', icon: SiTailwindcss, categories: ['frontend'] },
+    { name: 'Node.js', icon: SiNodedotjs, categories: ['backend'] },
+    { name: 'FastAPI', icon: SiFastapi, categories: ['backend', 'ai-ml'] },
+    { name: 'Stripe', icon: SiStripe, categories: ['backend'] },
+    { name: 'PostgreSQL', icon: SiPostgresql, categories: ['backend', 'data'] },
+    { name: 'Supabase', icon: SiSupabase, categories: ['backend', 'data'] },
+    { name: 'MongoDB', icon: SiMongodb, categories: ['data'] },
+    { name: 'Google Cloud', icon: SiGooglecloud, categories: ['cloud'] },
+    { name: 'Docker', icon: SiDocker, categories: ['cloud'] },
+    { name: 'GitHub Actions', icon: SiGithubactions, categories: ['cloud', 'ai-ml'] },
+    { name: 'n8n', icon: SiN8N, categories: ['ai-ml'] },
   ];
+
 
   const filteredTechnologies = selectedCategory === 'all'
     ? technologies
@@ -173,7 +172,7 @@ export const SkillsSection = () => {
             </h2>
 
             <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-              Hover or click on a category to explore related tools
+              Tap a category to filter the tools I use
             </p>
           </motion.div>
 
@@ -197,7 +196,9 @@ export const SkillsSection = () => {
                     initial="hidden"
                     animate={inView ? "visible" : "hidden"}
                     transition={{ delay: index * 0.1 }}
-                    onClick={() => setSelectedCategory(category.id)}
+                    onClick={() => setSelectedCategory(isSelected ? 'all' : category.id)}
+                    aria-pressed={isSelected}
+                    type="button"
                     className={`group relative p-6 rounded-xl border-2 transition-all duration-300 ${
                       isSelected
                         ? 'border-primary bg-primary/10 shadow-lg shadow-primary/20'
@@ -210,7 +211,7 @@ export const SkillsSection = () => {
                       <div
                         className={`p-3 rounded-lg bg-gradient-to-br ${category.gradient} transition-transform duration-300 group-hover:scale-110`}
                       >
-                        <IconComponent className="w-6 h-6 text-white" />
+                        <IconComponent className="w-6 h-6 text-white" aria-hidden="true" />
                       </div>
                       <span className="text-sm font-semibold text-foreground">
                         {category.title}
